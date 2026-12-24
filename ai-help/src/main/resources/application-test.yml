@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: ai-help
+  datasource:
+    url: ${MYSQL_URL:jdbc:mysql://localhost:3306/aihelp?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai}
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+chroma:
+  base-url: ${CHROMA_BASE_URL:http://localhost:8000}
+  tenant: ${CHROMA_TENANT:default_tenant}
+  database: ${CHROMA_DATABASE:default_database}
+  collection: ${CHROMA_COLLECTION:ai_help_embeddings}
+
+langchain4j:
+  open-ai:
+    chat-model:
+      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+      api-key: ${DASHSCOPE_API_KEY}
+      model-name: qwen4-max
+    embedding-model:
+      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+      model-name: text-embedding-v4
+      api-key: ${DASHSCOPE_API_KEY}
+      timeout: PT60S
+    streaming-chat-model:
+      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+      model-name: qwen4-max
+      api-key: ${DASHSCOPE_API_KEY}
+bigmodel:
+  api-key: ${BIGMODEL_API_KEY}
